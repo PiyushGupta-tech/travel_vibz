@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Plane,
@@ -211,18 +211,18 @@ export default function Header() {
                   )
                 })}
                 <hr />
-                <a href="/offers" onClick={(e) => { e.preventDefault(); nav('/offers'); setOpen(false) }}>
+                <Link to="/offers" onClick={() => setOpen(false)}>
                   <Sparkles size={18} />
                   <span>Exclusive Offers</span>
-                </a>
-                <a href="/bookings" onClick={(e) => { e.preventDefault(); nav('/bookings'); setOpen(false) }}>
+                </Link>
+                <Link to="/bookings" onClick={() => setOpen(false)}>
                   <Ticket size={18} />
                   <span>My Bookings</span>
-                </a>
-                <a href="/login" onClick={(e) => { e.preventDefault(); nav(user ? '/account' : '/login'); setOpen(false) }}>
+                </Link>
+                <Link to={user ? '/account' : '/login'} onClick={() => setOpen(false)}>
                   <User size={18} />
                   <span>{user ? `Account (${user.name.split(' ')[0]})` : 'Login / Register'}</span>
-                </a>
+                </Link>
               </div>
             </motion.aside>
           </motion.div>

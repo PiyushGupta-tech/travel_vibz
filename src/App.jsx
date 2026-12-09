@@ -10,11 +10,15 @@ import { VisaPage, HolidaysPage, HolidayDetails, BusPage, BusResults, CruisePage
 import { LoginPage, AccountPage, BookingsPage, SupportPage } from './pages/Account'
 import { AboutPage, FaqPage, ContactPage, LegalPage } from './pages/Company'
 
+// Vite's BASE_URL is '/' locally and '/travel_vibz/' on GitHub Pages.
+// The router basename must have no trailing slash.
+const ROUTER_BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '')
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={ROUTER_BASENAME}>
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
