@@ -30,8 +30,20 @@ const PRODUCTS = [
 ]
 
 export function Logo({ light = false }) {
+  const { setSearch } = useApp()
+  const handleHomeClick = () => {
+    setSearch({ product: 'flights' })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
-    <NavLink to="/" className={`brand-logo ${light ? 'brand-logo--light' : ''}`} aria-label={`${COMPANY.brand} home`}>
+    <NavLink
+      to="/"
+      end
+      onClick={handleHomeClick}
+      className={`brand-logo ${light ? 'brand-logo--light' : ''}`}
+      aria-label={`${COMPANY.brand} home`}
+    >
       <span className="brand-logo__mark" aria-hidden="true">
         <svg viewBox="0 0 40 40" fill="none">
           <defs>
