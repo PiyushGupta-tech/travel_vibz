@@ -16,7 +16,8 @@ import {
 import ExtraBar from '../ExtraBar'
 import SearchPanel from '../SearchPanel'
 import AuroraSky from '../AuroraSky'
-import { HOLIDAYS, OFFERS, COMPANY } from '../data'
+import OffersSection from '../OffersSection'
+import { HOLIDAYS, COMPANY } from '../data'
 import { money } from '../utils'
 import { useApp } from '../store'
 import { Reveal, StaggerGrid, StaggerItem } from '../MotionPrimitives'
@@ -120,44 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section offers-stage">
-        <AuroraSky variant="stage" />
-        <div className="container offers-stage__content">
-          <Reveal>
-            <span className="sec-kicker light">Exclusive savings</span>
-            <h2>Handpicked <b>offers</b></h2>
-            <p className="lead">Daily flight drops, boutique hotel markdowns and curated holiday bundles. Tap any code to apply it instantly at checkout.</p>
-          </Reveal>
-          <StaggerGrid className="offer-row">
-            {OFFERS.map((o) => {
-              const applied = coupon?.code === o.code
-              return (
-                <StaggerItem key={o.id}>
-                  <motion.article
-                    className="offer-card"
-                    style={{ background: o.gradient }}
-                    whileHover={{ y: -6, scale: 1.015 }}
-                    transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                  >
-                    <div>
-                      <span className="offer-badge">{o.badge}</span>
-                      <h3>{o.title}</h3>
-                      <p>{o.subtitle}</p>
-                    </div>
-                    <button
-                      type="button"
-                      className={`code-chip ${applied ? 'applied' : ''}`}
-                      onClick={() => applyCoupon(o.code)}
-                    >
-                      {applied ? <><Check size={14} /> {o.code} · Applied</> : <>{o.code} · Tap to apply</>}
-                    </button>
-                  </motion.article>
-                </StaggerItem>
-              )
-            })}
-          </StaggerGrid>
-        </div>
-      </section>
+      <OffersSection />
 
       <section className="section section--tinted">
         <div className="container">

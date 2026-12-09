@@ -4,7 +4,8 @@ import { motion } from 'framer-motion'
 import { Check, ArrowRight, Clock, FileText, Star, Users, Briefcase, Sparkles } from 'lucide-react'
 import SearchPanel from '../SearchPanel'
 import AuroraSky from '../AuroraSky'
-import { HOLIDAYS, VISAS, CRUISES, OFFERS, CAB_TYPES } from '../data'
+import OffersSection from '../OffersSection'
+import { HOLIDAYS, VISAS, CRUISES, CAB_TYPES } from '../data'
 import { EXTRA_DESKS } from '../ExtraBar'
 import { useApp } from '../store'
 import { generateBuses, money, minutesToHm, prettyDate, todayISO } from '../utils'
@@ -447,39 +448,12 @@ export function CabsPage() {
 }
 
 export function OffersPage() {
-  const { applyCoupon, coupon } = useApp()
   return (
-    <section className="section offers-stage offers-stage--page">
-      <AuroraSky variant="stage" />
-      <div className="container offers-stage__content">
-        <span className="sec-kicker light"><Sparkles size={13} /> Deals & promo codes</span>
-        <h2>Handpicked <b>offers</b></h2>
-        <p className="lead">Tap any coupon code to apply it straight to your next checkout.</p>
-        <StaggerGrid className="offer-row">
-          {OFFERS.map((o) => {
-            const applied = coupon?.code === o.code
-            return (
-              <StaggerItem key={o.id}>
-                <motion.article className="offer-card" style={{ background: o.gradient }} whileHover={{ y: -5 }}>
-                  <div>
-                    <span className="offer-badge">{o.badge}</span>
-                    <h3>{o.title}</h3>
-                    <p>{o.subtitle}</p>
-                  </div>
-                  <button
-                    type="button"
-                    className={`code-chip ${applied ? 'applied' : ''}`}
-                    onClick={() => applyCoupon(o.code)}
-                  >
-                    {applied ? <><Check size={14} /> {o.code} · Applied</> : <>{o.code} · Tap to apply</>}
-                  </button>
-                </motion.article>
-              </StaggerItem>
-            )
-          })}
-        </StaggerGrid>
-      </div>
-    </section>
+    <OffersSection
+      kicker="Deals & promo codes"
+      lead="Tap any coupon code to apply it straight to your next checkout."
+      className="offers-stage--page"
+    />
   )
 }
 
